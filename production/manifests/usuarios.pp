@@ -8,10 +8,10 @@ class usuarios2 {
         managehome => true
   }
 }
-class usuarios1 {
-      user { ['dam1a','dam1b','asir1a','asir1b','nemo']:
+class smr {
+      user { ['smr']:
         ensure     => present,
-        groups     => ['sudo','kvm','docker'],
+        groups     => ['kvm'],
         password   => '$1$b315WMYZ$orxZi0hokZR8eoGNVk/yL1',  # castelao
         shell      => '/bin/bash',
         comment    => '',

@@ -16,6 +16,7 @@ class equipos {
   equipos::aula { 'aula07':
     entries => {
       '10.0.7.50' => ['a07portprofe'],
+      '10.0.7.7' => ['a07eq07'],
     },
   }
 

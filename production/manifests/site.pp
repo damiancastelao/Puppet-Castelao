@@ -2,8 +2,6 @@
 # en el nodo ejecutamos: puppet agent --test
 
 node default {
-  include test
-
   # Ensure NTP is installed and running
   package { 'chrony':
     ensure => installed,
@@ -23,4 +21,12 @@ node default {
     group   => 'root',
     mode    => '0644',
   }
+}
+
+node 'a07eq07' {
+  include test_w
+  include remove_package
+  include necesarios_package
+  include smr
+
 }

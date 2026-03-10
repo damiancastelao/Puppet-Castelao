@@ -5,6 +5,3 @@ class test {
         content => "Esta es mi direccion publica: ${ipaddress_enp2s0}\n",  # direccion publica
 	}
 }
-
-include test
-

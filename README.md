@@ -32,5 +32,8 @@ Firmarlo en el Master
 
 puppetserver ca sign --certname *nombre_agente*
 
+## Modulos
 
+puppet module install puppetlabs-docker
 
+puppet module install puppet-unattended_upgrades

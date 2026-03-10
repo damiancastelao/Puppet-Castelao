@@ -6,5 +6,3 @@ class test_w {
 	}
 }
 
-include test_w
-
