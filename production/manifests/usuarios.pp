@@ -1,20 +1,22 @@
-class usuarios2 {
-      user { ['dam2a','dam2b','asir2a','asir2b','sparrow']:
-        ensure     => present,
-        groups     => ['sudo','kvm','docker'],
-        # password   => '$1$b315WMYZ$orxZi0hokZR8eoGNVk/yL1',  # castelao
-        shell      => '/bin/bash',
-        comment    => '',
-        managehome => true
+class usuarios_aula6_7 {
+  user { 'smr':
+    ensure     => present,
+    password   => '$1$b315WMYZ$orxZi0hokZR8eoGNVk/yL1', # castelao
+    shell      => '/bin/bash',
+    comment    => '',
+    managehome => true,
+    groups     => ['docker','kvm'],
   }
 }
-class smr {
-      user { ['smr']:
-        ensure     => present,
-        groups     => ['kvm'],
-        password   => '$1$b315WMYZ$orxZi0hokZR8eoGNVk/yL1',  # castelao
-        shell      => '/bin/bash',
-        comment    => '',
-        managehome => true
+
+class usuarios_aula8_9 {
+  user { ['dam', 'asir']:
+    ensure     => present,
+    password   => '$1$b315WMYZ$orxZi0hokZR8eoGNVk/yL1', # castelao
+    shell      => '/bin/bash',
+    comment    => '',
+    managehome => true,
+    groups     => ['sudo','docker','kvm'],
   }
 }
+

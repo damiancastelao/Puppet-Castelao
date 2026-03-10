@@ -1,39 +1,66 @@
 # actualizamos/upgrade diariamente
 
 class remove_package {
-      # remove a package
-      package { ['docker-engine', 'docker.io', 'containerd', 'runc']:
-              ensure => 'absent',
-          }
+  # Remove legacy Docker packages from Debian repos.
+  package { ['docker-engine', 'docker.io', 'containerd', 'runc']:
+    ensure => absent,
+  }
 }
 
-class snap_package {
-      package { ['code','chromium']:
-        ensure   => latest,
-        provider => snap,
-      }
+class vscode_package {
+  package { ['ca-certificates', 'gnupg']:
+    ensure => installed,
+  }
+
+  include apt
+
+  apt::source { 'vscode':
+    location     => 'https://packages.microsoft.com/repos/code',
+    release      => 'stable',
+    repos        => 'main',
+    architecture => 'amd64',
+    include      => {
+      'src' => false,
+    },
+    key          => {
+      'name'   => 'microsoft.asc',
+      'source' => 'https://packages.microsoft.com/keys/microsoft.asc',
+    },
+    require      => [
+      Class['apt'],
+      Package['ca-certificates'],
+      Package['gnupg'],
+    ],
+  }
+
+  package { 'code':
+    ensure  => installed,
+    require => Apt::Source['vscode'],
+  }
 }
 
 class necesarios_package {
 
-  # 1. Paquetes básicos del sistema (recursos nativos)
+  # 1. Paquetes basicos del sistema (recursos nativos)
   $paquetes_fp = [
     'wireshark',
-    'git', 
-    'emacs', 
+    'git',
+    'emacs',
     'virtualbox',
     'net-tools', # Imprescindible para que los alumnos usen ifconfig
-    'htop'       # Para que vean el consumo de recursos de sus VMs
+    'htop',      # Para que vean el consumo de recursos de sus VMs
   ]
 
   package { $paquetes_fp:
     ensure => installed,
   }
 
-  # 2. Configuración de Docker usando el módulo
-  # Nota: Asegúrate de que el nombre del parámetro sea correcto según el módulo instalado
+  # 2. Instala Visual Studio Code desde el repo oficial APT.
+  include vscode_package
+
+  # 3. Configuracion de Docker usando el modulo.
   class { 'docker':
-    docker_users => ['smr'], # Añadimos al usuario que creamos antes
+    docker_users => ['smr'], # Anadimos al usuario que creamos antes
   }
 
 }
