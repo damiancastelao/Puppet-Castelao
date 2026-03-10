@@ -39,6 +39,7 @@ node 'a07eq07' {
 
   include test_w
   include smr
+  include apt_control
 }
 
 # Nodo para aula 06 y 07
