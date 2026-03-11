@@ -16,13 +16,14 @@ class perfil_aula::motd_castelao_color {
   # Elegimos una frase al azar usando Ruby dentro de Puppet
   $frase_del_dia = inline_template("<%= @frases.sample %>")
 
-  $azul     = "\e[1;34m"
-  $blanco   = "\e[1;37m"
-  $reset    = "\e[0m"
-  $subrayado = "\e[4m"
+    # usar inline_template para producir el carácter ESC real
+    $azul      = inline_template('<%= "\e[1;34m" %>')
+    $blanco    = inline_template('<%= "\e[1;37m" %>')
+    $reset     = inline_template('<%= "\e[0m" %>')
+    $subrayado = inline_template('<%= "\e[4m" %>')
 
   class { 'motd':
-    content => @(END),
+    content => @("END"),
 ${azul}
            @@@@@@@@@@@@@@@@@@@@@
             @@@@@@@@@@@@@@@@@@@@@
@@ -38,10 +39,10 @@ ${azul}
      ${reset}
 
     ${subrayado}INFORMACIÓN DEL SISTEMA:${reset}
-    ${blanco}PC:${reset} %{networking.hostname}
-    ${blanco}IP:${reset} %{networking.ip}
-    ${blanco}RAM:${reset} %{memory.system.total}
-    ${blanco}OS:${reset}  %{os.distro.description} (Debian 12)
+    ${blanco}PC:${reset} ${facts['networking']['hostname']}
+    ${blanco}IP:${reset} ${facts['networking']['ip']}
+    ${blanco}RAM:${reset} ${facts['memory']['system']['total']}
+    ${blanco}OS:${reset}  ${facts['os']['distro']['description']}
 
     ${blanco}FRASE DEL DÍA:${reset}
     "${frase_del_dia}"

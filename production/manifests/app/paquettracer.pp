@@ -5,7 +5,7 @@
 
 class packettracer_package {
   $deb_path = '/tmp/packettracer_8.2.1_amd64.deb'
-  // TODO Actualizar esta URL a la ubicación correcta en tu servidor local
+  # TODO Actualizar esta URL a la ubicación correcta en tu servidor local
   $deb_url  = 'http://tu-servidor-local/packettracer_8.2.1_amd64.deb'
 
   file { $deb_path:
