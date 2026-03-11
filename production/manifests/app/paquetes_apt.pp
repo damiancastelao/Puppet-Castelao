@@ -17,22 +17,18 @@ class necesarios_package {
     'virtualbox',
     'net-tools', # Imprescindible para que los alumnos usen ifconfig
     'htop',      # Para que vean el consumo de recursos de sus VMs
+    'chrony'     # servidor NTP
   ]
 
   package { $paquetes_fp:
     ensure => installed,
   }
 
-  # 3. Configuracion de Docker usando el modulo.
-
-  service { 'docker':
+  # comprobamos que el NTP este arrancado
+  service { 'chrony':
     ensure  => running,
     enable  => true,
-  }
-
-  # Ejemplo: asegurar una imagen
-  docker::image { 'hello-world':
-    ensure => present,
+    require => Package['chrony'],
   }
 
 }

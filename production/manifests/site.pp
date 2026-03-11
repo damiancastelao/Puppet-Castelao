@@ -8,20 +8,11 @@ class site::base(
   String $rol = 'equipo',
 ) {
   include remove_package
-  include necesarios_package
+  
+  #include necesarios_package
 
   # mensaje del dia
   include perfil_aula::motd_castelao_color
-
-  package { 'chrony':
-    ensure => installed,
-  }
-
-  service { 'chrony':
-    ensure  => running,
-    enable  => true,
-    require => Package['chrony'],
-  }
 
 }
 

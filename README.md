@@ -89,6 +89,14 @@ puppetserver ca list
 puppetserver ca sign --certname <nombre_agente>
 ```
 
+Revokar
+
+```bash
+puppetserver ca revoke --certname <nombre_agente>
+
+puppetserver ca clean --certname <nombre_agente>
+```
+
 > [!WARNING]
 > No firmes certificados no identificados. Valida nombre de host, IP y aula antes de aprobar.
 
