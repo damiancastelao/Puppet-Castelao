@@ -4,12 +4,12 @@
 # Configuracion comun para todos los equipos gestionados.
 # Esta clase aplica base comun, paquetes generales y Docker en todos los nodos.
 # Esta clase solo aplica base comun y permite etiquetar el rol en el MOTD.
+
 class site::base(
   String $rol = 'equipo',
 ) {
+  # paquetes basicos por apt
   include app::paquetes_apt
-
-  #include app::paquetes_apt
 
   # mensaje del dia
   include perfil_aula::motd_castelao_color
