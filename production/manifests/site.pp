@@ -7,9 +7,9 @@
 class site::base(
   String $rol = 'equipo',
 ) {
-  include remove_package
-  
-  #include necesarios_package
+  include app::paquetes_apt
+
+  #include app::paquetes_apt
 
   # mensaje del dia
   include perfil_aula::motd_castelao_color
@@ -22,9 +22,9 @@ node 'a07eq07' {
   class { 'site::base':
     rol => 'equipo',
   }
-  
+
   include smr
-  
+
 }
 
 # Nodo para aula 06 y 07
@@ -45,7 +45,7 @@ node 'a07eq07' {
 
 # Fallback para cualquier nodo no clasificado.
 # Si no coincide ningun bloque anterior, aplica configuracion base de equipo.
- node default {
+node default {
   class { 'site::base':
     rol => 'equipo',
   }

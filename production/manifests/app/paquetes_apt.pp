@@ -1,15 +1,15 @@
-
-class remove_package {
+##
+# Gestiona paquetes base del sistema para los equipos del aula.
+# Elimina paquetes Docker legacy y asegura paquetes requeridos.
+class app::paquetes_apt {
   # Remove legacy Docker packages from Debian repos.
   package { ['docker-engine', 'docker.io', 'containerd', 'runc']:
     ensure => absent,
   }
-}
-
-class necesarios_package {
 
   # 1. Paquetes basicos del sistema (recursos nativos)
   $paquetes_fp = [
+    'openssh-server',
     'docker-ce',
     'wireshark',
     'git',
@@ -22,6 +22,22 @@ class necesarios_package {
 
   package { $paquetes_fp:
     ensure => installed,
+  }
+
+  # Configurar el archivo sshd_config
+  # Usamos 'file_line' para no sobrescribir todo el archivo, solo lo que nos interesa
+  file_line { 'permitir_root_ssh':
+    path    => '/etc/ssh/sshd_config',
+    line    => 'PermitRootLogin yes',
+    match   => '^#?PermitRootLogin',
+    notify  => Service['ssh'], # Si cambia la línea, reinicia el servicio
+    require => Package['openssh-server'],
+  }
+
+  # 3. Asegurar que el servicio esté activo
+  service { 'ssh':
+    ensure => running,
+    enable => true,
   }
 
   # comprobamos que el NTP este arrancado

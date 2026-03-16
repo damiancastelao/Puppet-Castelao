@@ -1,11 +1,15 @@
+##
+# Define que carga entradas de hosts para un aula concreta.
 define equipos::aula($entries = {}) {
   class { 'hosts':
     one_primary_ipv4 => false,
     one_primary_ipv6 => false,
-    entries => $entries,
+    entries          => $entries,
   }
 }
 
+##
+# Declara los mapas IP/hostname de las aulas 06, 07, 08 y 09.
 class equipos {
   # Aula 06: red 10.0.6.0/24
   equipos::aula { 'aula06':

@@ -1,3 +1,5 @@
+##
+# Habilita servidor NFS y exporta el recurso compartido para el aula.
 class nfsserver {
 
   class { '::nfs':

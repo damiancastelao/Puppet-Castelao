@@ -1,5 +1,7 @@
 # TODO falta comprobación de que funcione
 
+##
+# Configura el repositorio oficial de VS Code e instala el paquete code.
 class vscode_package {
   file { '/etc/apt/sources.list.d/vscode.sources':
     ensure => absent,

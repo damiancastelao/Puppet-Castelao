@@ -1,3 +1,5 @@
+##
+# Gestiona sources.list y programa actualizaciones periodicas de APT.
 class apt_control {
 
   # 1. Definimos el contenido del sources.list

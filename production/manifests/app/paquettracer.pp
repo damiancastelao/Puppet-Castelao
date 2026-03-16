@@ -1,8 +1,6 @@
-/*
- * Puppet manifest para instalar Packet Tracer 8.2.1 en sistemas basados en Debian/Ubuntu.
- * Asegúrate de actualizar la URL del paquete .deb a la ubicación correcta en tu servidor local.
- */
-
+##
+# Instala Packet Tracer desde un paquete .deb descargado.
+# Ajustar la URL al repositorio local antes de usarlo en produccion.
 class packettracer_package {
   $deb_path = '/tmp/packettracer_8.2.1_amd64.deb'
   # TODO Actualizar esta URL a la ubicación correcta en tu servidor local

@@ -1,3 +1,5 @@
+##
+# Descarga e instala Unity Hub en formato AppImage.
 class unity_appimage {
   $appimage_path = '/opt/UnityHub.AppImage'
   $appimage_url  = 'http://tu-servidor-local/UnityHub.AppImage'
@@ -9,6 +11,8 @@ class unity_appimage {
   }
 }
 
+##
+# Instala Unity Editor 2022 desde paquete .deb.
 class unity_editor_2022 {
   $deb_path = '/tmp/UnityEditor-2022.deb'
   $deb_url  = 'http://tu-servidor-local/UnityEditor-2022.deb'

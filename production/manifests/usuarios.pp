@@ -1,3 +1,5 @@
+##
+# Gestiona el usuario comun de las aulas 06 y 07.
 class usuarios_aula6_7 {
   user { 'smr':
     ensure     => present,
@@ -9,6 +11,8 @@ class usuarios_aula6_7 {
   }
 }
 
+##
+# Gestiona los usuarios comunes de las aulas 08 y 09.
 class usuarios_aula8_9 {
   user { ['dam', 'asir']:
     ensure     => present,

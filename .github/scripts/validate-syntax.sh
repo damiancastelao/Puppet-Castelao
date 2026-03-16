@@ -1,7 +1,7 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/usr/bin/env sh
+set -eu
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ROOT_DIR="/etc/puppet/code/environments"
 TARGET_DIR="${ROOT_DIR}/production/manifests"
 
 if ! command -v puppet >/dev/null 2>&1; then
@@ -14,15 +14,17 @@ if [ ! -d "${TARGET_DIR}" ]; then
   exit 1
 fi
 
-mapfile -t manifests < <(find "${TARGET_DIR}" -type f -name '*.pp' | sort)
+manifests_list="$(find "${TARGET_DIR}" -type f -name '*.pp' | sort)"
 
-if [ "${#manifests[@]}" -eq 0 ]; then
+if [ -z "${manifests_list}" ]; then
   echo "[INFO] No hay manifests .pp en ${TARGET_DIR}."
   exit 0
 fi
 
-echo "[INFO] Validando sintaxis Puppet (${#manifests[@]} archivos)..."
-for file in "${manifests[@]}"; do
+manifest_count="$(printf '%s\n' "${manifests_list}" | wc -l | tr -d ' ')"
+
+echo "[INFO] Validando sintaxis Puppet (${manifest_count} archivos)..."
+printf '%s\n' "${manifests_list}" | while IFS= read -r file; do
   echo "  - ${file#${ROOT_DIR}/}"
   puppet parser validate "${file}"
 done

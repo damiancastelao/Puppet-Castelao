@@ -1,3 +1,5 @@
+##
+# Genera un MOTD con identidad del centro, datos del sistema y frase aleatoria.
 class perfil_aula::motd_castelao_color {
 
   $frases = [
@@ -14,7 +16,7 @@ class perfil_aula::motd_castelao_color {
   ]
 
   # Elegimos una frase al azar usando Ruby dentro de Puppet
-  $frase_del_dia = inline_template("<%= @frases.sample %>")
+  $frase_del_dia = inline_template('<%= @frases.sample %>')
 
     # usar inline_template para producir el carácter ESC real
     $azul      = inline_template('<%= "\e[1;34m" %>')
