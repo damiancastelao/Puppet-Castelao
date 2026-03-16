@@ -121,7 +121,7 @@ puppet --version
 puppet-lint --version
 ```
 
-## Modulos Puppet (ejemplo)
+## Modulos Puppet
 
 ```bash
 puppet module install puppetlabs-apt
@@ -136,3 +136,14 @@ apt install puppet-lint
 - Si un nodo no entra por regex, revisar su `certname` real y el patron en `production/manifests/site.pp`.
 - Si falla una clase incluida, confirmar que el manifiesto/clase existe y coincide el nombre.
 - Si cambian patrones de naming, actualizar `production/manifests/equipos.pp` y `production/manifests/site.pp`, y luego probar con `test.sh`.
+
+---
+---
+
+# Bolt
+
+## Proyecto
+
+Directorio de trabajo/proyecto `/root/puppet-bolt`
+
+Inventorio `ìnventory.yamml`
