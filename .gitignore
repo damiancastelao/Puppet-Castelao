@@ -1,0 +1,9 @@
+# Credenciales
+inventory.yaml
+.env
+*.pwd
+*.password
+
+# Logs y temporales
+*.log
+.DS_Store
