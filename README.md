@@ -140,10 +140,4 @@ apt install puppet-lint
 ---
 ---
 
-# Bolt
-
-## Proyecto
-
-Directorio de trabajo/proyecto `/root/puppet-bolt`
-
-Inventorio `ìnventory.yamml`
+# [Bolt](https://github.com/damiancastelao/Puppet-Castelao/tree/bolt)

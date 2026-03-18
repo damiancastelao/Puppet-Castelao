@@ -22,9 +22,17 @@ node 'a07eq07' {
   class { 'site::base':
     rol => 'equipo',
   }
-
   include smr
+}
 
+
+# Nodo especifico (a09eq15)
+# Excepcion puntual para pruebas en aula 09.
+node 'a09eq15' {
+  class { 'site::base':
+    rol => 'equipo',
+  }
+  include usuarios_aula8_9
 }
 
 # Nodo para aula 06 y 07
