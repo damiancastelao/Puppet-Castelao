@@ -2,15 +2,10 @@
 # Gestiona paquetes base del sistema para los equipos del aula.
 # Elimina paquetes Docker legacy y asegura paquetes requeridos.
 class app::paquetes_apt {
-  # Remove legacy Docker packages from Debian repos.
-  package { ['docker-engine', 'docker.io', 'containerd', 'runc']:
-    ensure => absent,
-  }
 
   # 1. Paquetes basicos del sistema (recursos nativos)
   $paquetes_fp = [
     'openssh-server',
-    'docker-ce',
     'wireshark',
     'git',
     'emacs',

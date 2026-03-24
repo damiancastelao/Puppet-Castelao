@@ -5,24 +5,20 @@
 # Esta clase aplica base comun, paquetes generales y Docker en todos los nodos.
 # Esta clase solo aplica base comun y permite etiquetar el rol en el MOTD.
 
-class site::base(
-  String $rol = 'equipo',
-) {
+class site::base( String $rol = 'equipo',) {
   # paquetes basicos por apt
   include app::paquetes_apt
 
   # mensaje del dia
   include perfil_aula::motd_castelao_color
-
 }
 
-# Nodo especifico (a07eq07)
 # Excepcion puntual para pruebas en aula 07.
-node 'a07eq07' {
+node 'a07eq26' {
   class { 'site::base':
     rol => 'equipo',
   }
-  include smr
+  include app::escritorio_kde
 }
 
 
@@ -37,11 +33,11 @@ node 'a09eq15' {
 
 # Nodo para aula 06 y 07
 # node /^(a06eq\d{2}|a07eq\d{2})(\..+)?$/ {
-#  class { 'site::base':
+# class { 'site::base':
 #    rol => 'equipo',
 #  }
-#  include usuarios_aula6_7
 # }
+
 
 # Nodo para aula 08 y 09
 # node /^(a08eq\d{2}|a09eq\d{2})(\..+)?$/ {
@@ -53,8 +49,8 @@ node 'a09eq15' {
 
 # Fallback para cualquier nodo no clasificado.
 # Si no coincide ningun bloque anterior, aplica configuracion base de equipo.
-node default {
-  class { 'site::base':
-    rol => 'equipo',
-  }
-}
+# node default {
+#  class { 'site::base':
+#    rol => 'equipo',
+#  }
+#}

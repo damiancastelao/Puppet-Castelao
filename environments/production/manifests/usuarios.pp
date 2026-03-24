@@ -1,13 +1,13 @@
 ##
 # Gestiona el usuario comun de las aulas 06 y 07.
 class usuarios_aula6_7 {
-  user { 'smr':
+  user { 'smr26':
     ensure     => present,
     password   => '$1$b315WMYZ$orxZi0hokZR8eoGNVk/yL1', # castelao
     shell      => '/bin/bash',
     comment    => '',
     managehome => true,
-    groups     => ['docker','kvm'],
+    groups     => ['kvm'],
   }
 }
 
@@ -23,4 +23,3 @@ class usuarios_aula8_9 {
     groups     => ['sudo','docker','kvm'],
   }
 }
-

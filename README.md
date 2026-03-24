@@ -54,7 +54,9 @@ Patrones usados en `production/manifests/site.pp` y `production/manifests/equipo
 - Alumnado: `aNNeqMM` (ejemplo: `a09eq07`).
 - Tambien se aceptan `certname` con dominio: `a09eq07.aula.local`.
 
-## Arranque rapido
+## Arranque
+
+Instalado con `apt install puppetserver`
 
 ### Master (referencia actual)
 
@@ -136,8 +138,16 @@ apt install puppet-lint
 - Si un nodo no entra por regex, revisar su `certname` real y el patron en `production/manifests/site.pp`.
 - Si falla una clase incluida, confirmar que el manifiesto/clase existe y coincide el nombre.
 - Si cambian patrones de naming, actualizar `production/manifests/equipos.pp` y `production/manifests/site.pp`, y luego probar con `test.sh`.
+- El server no encuentra la ruta del ssl al ejecutar `ca list` entonces hay que darsela
+
+fichero de configuración `/etc/puppet/puppet.conf`
+
+```
+   [main]
+    ssldir = /var/lib/puppetserver/ssl # $vardir/ssl
+```
 
 ---
 ---
 
-# [Bolt](https://github.com/damiancastelao/Puppet-Castelao/tree/bolt)
+# [Bolt](https://github.com/damiancastelao/Puppet-Castelao/tree/bolt) 
