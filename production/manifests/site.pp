@@ -2,15 +2,24 @@
 # en el nodo ejecutamos: puppet agent --test
 
 # Configuracion comun para todos los equipos gestionados.
-# Esta clase aplica base comun, paquetes generales y Docker en todos los nodos.
-# Esta clase solo aplica base comun y permite etiquetar el rol en el MOTD.
 
 class site::base( String $rol = 'equipo',) {
-  # paquetes basicos por apt
+  # paquetes basicos
   include app::paquetes_apt
+  include app::escritorio_kde
 
   # mensaje del dia
   include perfil_aula::motd_castelao_color
+}
+
+# equipo del profesor aula 09-08
+node 'a09profe253','a08profe253' {
+  class { 'site::base':
+    rol => 'equipo',
+  }
+  include app::docker_oficial
+  include app::code
+
 }
 
 # Excepcion puntual para pruebas en aula 07.
@@ -18,16 +27,16 @@ node 'a07eq26' {
   class { 'site::base':
     rol => 'equipo',
   }
-  include app::escritorio_kde
+
 }
 
-
-# Nodo especifico (a09eq15)
 # Excepcion puntual para pruebas en aula 09.
-node 'a09eq15' {
+node 'a09eq08' {
   class { 'site::base':
     rol => 'equipo',
   }
+  include app::docker_oficial
+  include app::code
   include usuarios_aula8_9
 }
 
