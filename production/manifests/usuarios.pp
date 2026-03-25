@@ -1,4 +1,27 @@
-##
+## usuarios
+# usuarios admisnitradores
+class usuarios_admin {
+  # TODO hacer root
+  user { 'informatica':
+    ensure     => present,
+    password   => '$6$b.jE9fTGS5YEvsD3$FTp1/n/XjVhpsmGXVKkXvyV0eVuB1zXgN/9nTHQqQUIsWM3kdvlfeqTtA6JMpVYoQp9BB7fX9nKFEQFaJlhdU0',
+    shell      => '/bin/bash',
+    comment    => '',
+    managehome => true,
+    groups     => ['kvm', 'docker', 'sudo'],
+  }
+
+  # 2. Configuración de sudo sin contraseña
+  file { '/etc/sudoers.d/informatica_nopasswd':
+  ensure  => file,
+  owner   => 'root',
+  group   => 'root',
+  mode    => '0440', # Permisos de solo lectura, obligatorio para sudoers
+  content => "informatica ALL=(ALL) NOPASSWD: ALL\n",
+  require => User['informatica'], # Solo se crea si el usuario existe
+  }
+}
+
 # Gestiona el usuario comun de las aulas 06 y 07.
 class usuarios_aula6_7 {
   user { 'smr26':
@@ -7,7 +30,7 @@ class usuarios_aula6_7 {
     shell      => '/bin/bash',
     comment    => '',
     managehome => true,
-    groups     => ['kvm'],
+    groups     => ['kvm', 'docker'],
   }
 }
 
