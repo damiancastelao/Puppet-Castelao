@@ -61,8 +61,8 @@ node 'a09eq08' {
 
 # Fallback para cualquier nodo no clasificado.
 # Si no coincide ningun bloque anterior, aplica configuracion base de equipo.
-# node default {
-#  class { 'site::base':
-#    rol => 'equipo',
-#  }
-#}
+node default {
+  class { 'site::base':
+    rol => 'equipo',
+  }
+}
