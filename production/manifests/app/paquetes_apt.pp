@@ -12,7 +12,7 @@ class app::paquetes_apt {
     'virtualbox',
     'net-tools', # Imprescindible para que los alumnos usen ifconfig
     'htop',      # Para que vean el consumo de recursos de sus VMs
-    'chrony'     # servidor NTP
+    'chrony',    # servidor NTP
   ]
 
   package { $paquetes_fp:

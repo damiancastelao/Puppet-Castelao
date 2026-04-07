@@ -1,5 +1,5 @@
 ## usuarios
-# usuarios admisnitradores
+# usuarios administradores
 class usuarios_admin {
   # TODO hacer root
   user { 'informatica':
@@ -34,7 +34,6 @@ class usuarios_aula6_7 {
   }
 }
 
-##
 # Gestiona los usuarios comunes de las aulas 08 y 09.
 class usuarios_aula8_9 {
   user { ['dam26', 'asir26']:
@@ -45,4 +44,40 @@ class usuarios_aula8_9 {
     managehome => true,
     groups     => ['sudo','docker','kvm'],
   }
+}
+
+# Usuario invitado
+class usuario_invitado_ram {
+
+  group { 'invitado':
+    ensure => present,
+  }
+
+  user { 'invitado':
+    ensure     => present,
+    gid        => 'invitado',
+    shell      => '/bin/bash',
+    managehome => true,
+    password   => '$1$b315WMYZ$orxZi0hokZR8eoGNVk/yL1', # castelao [cite: 4, 5]
+    comment    => 'invitado',
+    require    => Group['invitado'],
+  }
+
+  # Aseguramos el punto de montaje físico
+  file { '/home/invitado':
+    ensure  => directory,
+    owner   => 'invitado',
+    group   => 'invitado',
+    mode    => '0755',
+    require => User['invitado'],
+  }
+
+
+  # Script de limpieza (en una ruta que no sea el home para que no se borre a sí mismo)
+  cron { 'limpiar_invitado_noche':
+  command => 'rm -rf /home/invitado/* /home/invitado/.* 2>/dev/null && cp -r /etc/skel/. /home/invitado/ && chown -R invitado:invitado /home/invitado/',
+  user    => 'root',
+  hour    => 15, # Se limpia a las 15 de  cada día
+  minute  => 0,
+}
 }

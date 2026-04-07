@@ -7,10 +7,11 @@ class site::base( String $rol = 'equipo',) {
   # paquetes basicos
   include app::paquetes_apt
   include app::escritorio_kde
-  include app::docker_oficial
+  # include app::docker_oficial
 
-  # usuarios administradores 
+  # usuarios para todos 
   include usuarios_admin
+  include usuario_invitado_ram
 
   # mensaje del dia
   include perfil_aula::motd_castelao_color
@@ -21,31 +22,24 @@ node 'a09profe253','a08profe253', 'a07profe253' {
   class { 'site::base':
     rol => 'equipo',
   }
-  include app::docker_oficial
-  include app::code
+
+  # usuario invitado con home en RAM
+  include usuario_invitado_ram
 
 }
 
-# Excepcion puntual para pruebas en aula 07.
+# pruebas en aula 07.
 node 'a07eq26' {
   class { 'site::base':
     rol => 'equipo',
   }
-  include app::docker_oficial
   include usuarios_aula6_7
-  include usuarios_admin
-
 }
 
-# Excepcion puntual para pruebas en aula 09.
-node 'a09eq08' {
-  class { 'site::base':
-    rol => 'equipo',
-  }
-  include app::docker_oficial
-  include app::code
-  include usuarios_aula8_9
-}
+# pruebas en aula 09.
+# node 'a09eq08' {
+  
+#}
 
 # Nodo para aula 06 y 07
 # node /^(a06eq\d{2}|a07eq\d{2})(\..+)?$/ {
