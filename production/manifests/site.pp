@@ -13,7 +13,7 @@ class site::base( String $rol = 'equipo',) {
 }
 
 # equipo del profesor aula 09-08
-node 'a09profe253','a08profe253' {
+node 'a09profe253','a08profe253', 'a07profe253' {
   class { 'site::base':
     rol => 'equipo',
   }
@@ -27,6 +27,9 @@ node 'a07eq26' {
   class { 'site::base':
     rol => 'equipo',
   }
+  include app::docker_oficial
+  include usuarios_aula6_7
+  include usuarios_admin
 
 }
 
