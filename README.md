@@ -130,6 +130,7 @@ puppet module install puppetlabs-apt
 puppet module install puppetlabs-docker
 puppet module install puppet-unattended_upgrades
 puppet module install puppetlabs-motd
+puppet module install puppetlabs-ntp
 apt install puppet-lint
 ```
 
