@@ -7,6 +7,10 @@ class site::base( String $rol = 'equipo',) {
   # paquetes basicos
   include app::paquetes_apt
   include app::escritorio_kde
+  include app::docker_oficial
+
+  # usuarios administradores 
+  include usuarios_admin
 
   # mensaje del dia
   include perfil_aula::motd_castelao_color
