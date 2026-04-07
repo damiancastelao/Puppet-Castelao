@@ -1,0 +1,1 @@
+bolt command run 'apt install -y puppet-agent' -t $1
