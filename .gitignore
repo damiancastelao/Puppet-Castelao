@@ -1,5 +1,5 @@
 # Credenciales
-inventory.yaml
+inventory.*
 .env
 *.pwd
 *.password
