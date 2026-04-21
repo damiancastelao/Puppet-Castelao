@@ -36,3 +36,13 @@ fi
 if ! grep -qF "$SWAPFILE none swap sw 0 0" "$FSTAB"; then
     echo "$SWAPFILE none swap sw 0 0" >> "$FSTAB"
 fi
+
+# crear fichero /etc/initramfs-tools/conf.d/resume con el UUID del swapfile
+UUID=$(blkid -s UUID -o value "$SWAPFILE")
+echo "RESUME=UUID=$UUID" > /etc/initramfs-tools/conf.d/resume
+
+# Regenera el initramfs para que el cambio tenga efecto
+update-initramfs -u
+
+swapon --show
+free -h
