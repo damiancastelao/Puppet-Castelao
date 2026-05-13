@@ -8,6 +8,7 @@ class site::base( String $rol = 'equipo',) {
   include app::paquetes_apt
   include app::escritorio_kde
   include app::docker_oficial
+  include app::code
 
   # usuarios para todos 
   include usuarios_admin
@@ -22,16 +23,10 @@ node 'a09profe253','a08profe253', 'a07profe253' {
   class { 'site::base':
     rol => 'equipo',
   }
-
-  # usuario invitado con home en RAM
-  include usuario_invitado_ram
-
 }
 
 # pruebas en aula 07.
 # node 'a07eq27' {
-#  include app::docker_oficial
-#  include usuarios_aula6_7
 #}
 
 # pruebas en aula 09.
@@ -46,7 +41,6 @@ node /^(a07eq\d{2})(\..+)?$/ {
   
   # añadimos usuarios segun el año
   include usuarios_aula6_7
-
 }
 
 
