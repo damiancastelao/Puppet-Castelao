@@ -13,6 +13,8 @@ class app::paquetes_apt {
     'net-tools', # Imprescindible para que los alumnos usen ifconfig
     'htop',      # Para que vean el consumo de recursos de sus VMs
     'chrony',    # servidor NTP
+    'libfuse2',   # requisito para toolbox de jetbrain
+    'snapd'
   ]
 
   package { $paquetes_fp:

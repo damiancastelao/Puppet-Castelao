@@ -23,9 +23,12 @@ node 'a09profe253','a08profe253', 'a07profe253' {
   class { 'site::base':
     rol => 'equipo',
   }
+
+  include jetbrain
+  
 }
 
-# pruebas en aula 07.
+# pruebas en aula 07
 # node 'a07eq27' {
 #}
 
