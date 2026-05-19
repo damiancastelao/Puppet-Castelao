@@ -9,6 +9,7 @@ class site::base( String $rol = 'equipo',) {
   include app::escritorio_kde
   include app::docker_oficial
   include app::code
+  include app:jetbrain
 
   # usuarios para todos 
   include usuarios_admin
@@ -24,7 +25,7 @@ node 'a09profe253','a08profe253', 'a07profe253' {
     rol => 'equipo',
   }
 
-  include jetbrain
+
   
 }
 
