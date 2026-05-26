@@ -14,7 +14,8 @@ class app::paquetes_apt {
     'htop',      # Para que vean el consumo de recursos de sus VMs
     'chrony',    # servidor NTP
     'libfuse2',   # requisito para toolbox de jetbrain
-    'snapd'
+    'snapd',
+    'firefox-esr'
   ]
 
   package { $paquetes_fp:
