@@ -1,7 +1,7 @@
 ##
 # Instala por snap los IDE
 
-class app:jetbrain {
+class app::jetbrain {
 
   service { 'snapd':
     ensure  => running,

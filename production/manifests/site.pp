@@ -9,7 +9,7 @@ class site::base( String $rol = 'equipo',) {
   include app::escritorio_kde
   include app::docker_oficial
   include app::code
-  include app:jetbrain
+  include app::jetbrain
 
   # usuarios para todos 
   include usuarios_admin
