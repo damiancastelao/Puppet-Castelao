@@ -10,6 +10,7 @@ class site::base( String $rol = 'equipo',) {
   include app::docker_oficial
   include app::code
   include app::jetbrain
+  include app::virtualbox
 
   # usuarios para todos 
   include usuarios_admin

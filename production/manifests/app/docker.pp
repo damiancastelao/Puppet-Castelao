@@ -6,11 +6,6 @@ class app::docker_oficial {
     mode   => '0755',
   }
 
-  # 2. Instalamos los paquetes previos (ca-certificates y curl)
-  package { ['ca-certificates', 'curl']:
-    ensure => installed,
-  }
-
   # 3. Descargamos la llave GPG (Equivalente al comando curl)
   exec { 'descargar_llave_docker':
     command => '/usr/bin/curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc',

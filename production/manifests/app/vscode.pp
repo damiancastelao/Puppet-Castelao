@@ -8,11 +8,6 @@ class app::code{
     ensure => absent,
   }
 
-  # 2. Requisitos: Instalamos gnupg (ca-certificates y curl ya están gestionados por docker.pp)
-  package { 'gnupg':
-    ensure => installed,
-  }
-
   # 3. Incluimos el módulo APT para que gestione las actualizaciones
   include apt
 

@@ -7,15 +7,17 @@ class app::paquetes_apt {
   $paquetes_fp = [
     'openssh-server',
     'wireshark',
-    'git',
+    'git', 'curl', 'wget', 'gnupg', 'lsb-release',
     'emacs',
-    'virtualbox',
     'net-tools', # Imprescindible para que los alumnos usen ifconfig
     'htop',      # Para que vean el consumo de recursos de sus VMs
     'chrony',    # servidor NTP
     'libfuse2',   # requisito para toolbox de jetbrain
     'snapd',
-    'firefox-esr'
+    'firefox-esr',
+    'squashfs-tools', # Necesario para snaps
+    'apparmor',      # Necesario para snaps
+    'ca-certificates', # Recomendado para snaps
   ]
 
   package { $paquetes_fp:
@@ -46,11 +48,19 @@ class app::paquetes_apt {
     require => Package['chrony'],
   }
 
-  # asegurar que snapd esté corriendo
+
+  # Asegurar que snapd esté corriendo y el socket habilitado
   service { 'snapd':
     ensure  => running,
     enable  => true,
-    require => Package['snapd'],
+    require => [Package['snapd'], Package['squashfs-tools'], Package['apparmor']],
+  }
+
+  # Habilitar el socket de snapd (necesario para funcionamiento correcto)
+  exec { 'habilitar_snapd_socket':
+    command => '/usr/bin/systemctl enable --now snapd.socket',
+    unless  => '/usr/bin/systemctl is-active snapd.socket',
+    require => Service['snapd'],
   }
 
 }
