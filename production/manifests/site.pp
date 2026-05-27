@@ -11,6 +11,7 @@ class site::base( String $rol = 'equipo',) {
   include app::code
   include app::jetbrain
   include app::virtualbox
+  include app::libreoffice
 
   # usuarios para todos 
   include usuarios_admin
@@ -50,12 +51,13 @@ node /^(a07eq\d{2})(\..+)?$/ {
 
 
 # Nodo para aula 08 y 09
-# node /^(a08eq\d{2}|a09eq\d{2})(\..+)?$/ {
-#  class { 'site::base':
-#    rol => 'equipo',
-#  }
-#  include usuarios_aula8_9
-# }
+node /^(a08eq\d{2}|a09eq\d{2})(\..+)?$/ {
+  class { 'site::base':
+    rol => 'equipo',
+  }
+  
+  include usuarios_aula8_9
+}
 
 # Fallback para cualquier nodo no clasificado.
 # Si no coincide ningun bloque anterior, aplica configuracion base de equipo.
