@@ -38,11 +38,19 @@ class app::paquetes_apt {
     enable => true,
   }
 
+
   # comprobamos que el NTP este arrancado
   service { 'chrony':
     ensure  => running,
     enable  => true,
     require => Package['chrony'],
+  }
+
+  # asegurar que snapd esté corriendo
+  service { 'snapd':
+    ensure  => running,
+    enable  => true,
+    require => Package['snapd'],
   }
 
 }
