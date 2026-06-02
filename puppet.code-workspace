@@ -1,11 +1,22 @@
 {
 	"folders": [
 		{
-			"path": "."
+			"path": "../../etc/puppet"
 		},
 		{
-			"path": "../../etc/puppet"
+			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {
+		"chat.tools.terminal.autoApprove": {
+			"/^sh lint-puppet\\.sh$/": {
+				"approve": true,
+				"matchCommandLine": true
+			},
+			"/^cd /etc/puppet/code/environments/\\.github/scripts && sh lint-puppet\\.sh$/": {
+				"approve": true,
+				"matchCommandLine": true
+			}
+		}
+	}
 }
