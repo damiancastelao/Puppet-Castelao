@@ -133,7 +133,8 @@ bolt command run 'whoami' -t 10.0.9.15
 #### `ssl-clean.sh`
 Limpia certificados SSL de Puppet (útil tras reinstalar agente):
 ```bash
-bolt command run 'puppet ssl clean' -t 10.0.9.15
+bolt command run 'puppet ssl clean' -t 10.0.9.22
+puppetserver ca revoke --certname 09eq22
 ```
 
 #### `agent-test.sh`
