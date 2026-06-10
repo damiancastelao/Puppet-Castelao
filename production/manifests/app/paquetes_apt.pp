@@ -18,6 +18,7 @@ class app::paquetes_apt {
     'squashfs-tools', # Necesario para snaps
     'apparmor',      # Necesario para snaps
     'ca-certificates', # Recomendado para snaps
+    'glade', # modulo de interfaces
   ]
 
   package { $paquetes_fp:

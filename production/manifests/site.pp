@@ -22,13 +22,12 @@ class site::base( String $rol = 'equipo',) {
 }
 
 # equipo del profesor aula 09-08
-node 'a09profe253','a08profe253', 'a07profe253' {
+node 'a09profe253','a08profe253', 'a07profe253', 'a06profe253' {
   class { 'site::base':
     rol => 'equipo',
   }
 
-
-  
+  include app::packettracer
 }
 
 # pruebas en aula 07
