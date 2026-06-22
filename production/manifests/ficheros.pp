@@ -6,7 +6,7 @@ class ficheros {
 $str = "
 [main]
 certname = ${facts['networking']['hostname']}
-server = perlanegra00
+server = puppet
 [master]
 storeconfigs = true
 storeconfigs_backend = puppetdb

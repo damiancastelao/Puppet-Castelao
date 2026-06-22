@@ -4,6 +4,10 @@
 # Configuracion comun para todos los equipos gestionados.
 
 class site::base( String $rol = 'equipo',) {
+
+  # source list oficial
+  include debian_sources
+
   # paquetes basicos
   include app::paquetes_apt
   include app::escritorio_kde
@@ -21,22 +25,34 @@ class site::base( String $rol = 'equipo',) {
   include perfil_aula::motd_castelao_color
 }
 
-# equipo del profesor aula 09-08
-node 'a09profe253','a08profe253', 'a07profe253', 'a06profe253' {
+
+
+# es el servidor de las aulas 9,8,6
+ node 'a09profe253' {
   class { 'site::base':
     rol => 'equipo',
   }
 
-  include app::packettracer
+  # habilitamos el servidor de nfs
+  include nfsserver
 }
 
-# pruebas en aula 07
-# node 'a07eq27' {
-#}
+# es el servidor de las aulas 7
+ node 'a07profe253' {
+  class { 'site::base':
+    rol => 'equipo',
+  }
+}
 
 # pruebas en aula 09.
-# node 'a09eq08' {
-#}
+node 'a09eq01' {
+  class { 'site::base':
+    rol => 'equipo',
+  }
+
+  # montamos carpetas compartidas
+  include nfscliente
+}
 
 # Nodo para aula 07
 node /^(a07eq\d{2})(\..+)?$/ {

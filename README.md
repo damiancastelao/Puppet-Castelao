@@ -99,8 +99,107 @@ puppetserver ca revoke --certname <nombre_agente>
 puppetserver ca clean --certname <nombre_agente>
 ```
 
+## Instalacion de PacketTracer
+
+### Estrategia
+
+La clase `app::packettracer` instala PacketTracer desde un archivo `.deb` que debe estar disponible en los equipos en `/opt/files/`.
+
+### Pasos
+
+1. **Asegurar que el archivo está disponible en `/opt/files/`** de cada equipo:
+   - Opción A: Carpeta NFS compartida
+   - Opción B: Carpeta SMB/CIFS compartida
+   - Opción C: Distribuir manualmente
+   - Opción D: Usar Bolt si es necesario
+
+2. **Ejecutar Puppet**:
+   La clase `app::packettracer` verificará:
+   - Si el `.deb` existe en `/opt/files/`
+   - Si no existe, mostrará: `ADVERTENCIA: /opt/files/CiscoPacketTracer_900_Ubuntu_64bit.deb no encontrado`
+   - Si existe, lo instala con `gdebi` y muestra: `PacketTracer instalado correctamente. Ejecutable: /usr/local/bin/packettracer`
+
+### Avisos de estado
+
+- **No disponible**: `ADVERTENCIA: /opt/files/CiscoPacketTracer_900_Ubuntu_64bit.deb no encontrado`
+- **Instalado**: `PacketTracer instalado correctamente. Ejecutable: /usr/local/bin/packettracer`
+
+### Ubicacion del ejecutable
+
+Una vez instalado, PacketTracer estará disponible en:
+
+```bash
+/usr/local/bin/packettracer
+```
+
+## Configuracion de servidor NFS
+
+### Compartir archivos entre equipos
+
+La configuración NFS permite compartir carpetas entre el servidor (profesorado) y clientes (alumnado).
+
+### Clases involucradas
+
+- **Servidor**: `nfsserver` - Configura servidor NFS y exporta `/opt/compartida`
+- **Cliente**: `nfscliente` - Monta `/opt/compartida` desde el servidor
+
+### Servidor NFS
+
+Incluida automáticamente en nodos profesorado (`aNNprofe253`):
+
+```puppet
+# Instalación automática de nfs-kernel-server
+# Configura exportaciones en /etc/exports
+# Monta la carpeta en /opt/compartida
+```
+
+**Exportaciones configuradas**:
+```text
+/opt/compartida 10.0.0.0/16(ro,insecure,async,no_root_squash) localhost(ro)
+```
+
+- `10.0.0.0/16`: Acceso de lectura para toda la red
+- `ro`: Montaje de solo lectura
+- `insecure`: Permite puertos no reservados
+- `async`: Mejor rendimiento
+- `no_root_squash`: Preserva UID de root
+
+### Cliente NFS
+
+Incluida automáticamente en nodos alumnado (`aNNeqMM`):
+
+```bash
+# Monta automáticamente /opt/compartida
+# Desde servidor: 10.0.9.253:/opt/compartida
+```
+
+**Punto de montaje**: `/opt/compartida`
+
+### Uso
+
+1. Copiar archivos en `/opt/compartida` del servidor
+2. Aparecerán automáticamente en `/opt/compartida` de los clientes
+3. Los clientes pueden leerlos (solo lectura)
+
+### Verificación
+
+En cliente:
+
+```bash
+mount | grep compartida
+ls -la /opt/compartida
+```
+
+En servidor:
+
+```bash
+cat /etc/exports
+systemctl status nfs-server
+```
+
 > [!WARNING]
 > No firmes certificados no identificados. Valida nombre de host, IP y aula antes de aprobar.
+
 
 ## Validacion local
 
@@ -131,6 +230,7 @@ puppet module install puppetlabs-docker
 puppet module install puppet-unattended_upgrades
 puppet module install puppetlabs-motd
 puppet module install puppetlabs-ntp
+puppet module install puppet-nfs --version 4.0.1
 apt install puppet-lint
 ```
 

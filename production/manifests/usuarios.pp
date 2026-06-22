@@ -2,7 +2,7 @@
 # usuarios administradores
 class usuarios_admin {
   # TODO hacer root
-  user { 'informatica':
+  user { ['informatica', 'root']:
     ensure     => present,
     password   => '$6$b.jE9fTGS5YEvsD3$FTp1/n/XjVhpsmGXVKkXvyV0eVuB1zXgN/9nTHQqQUIsWM3kdvlfeqTtA6JMpVYoQp9BB7fX9nKFEQFaJlhdU0',
     shell      => '/bin/bash',
