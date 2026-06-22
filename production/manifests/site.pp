@@ -34,6 +34,7 @@ class site::base( String $rol = 'equipo',) {
   }
 
   # habilitamos el servidor de nfs
+  # solo en el servidor
   include nfsserver
 }
 
@@ -50,8 +51,7 @@ node 'a09eq01' {
     rol => 'equipo',
   }
 
-  # montamos carpetas compartidas
-  include nfscliente
+  
 }
 
 # Nodo para aula 07
@@ -67,6 +67,11 @@ node /^(a07eq\d{2})(\..+)?$/ {
 
 # Nodo para aula 08 y 09
 node /^(a08eq\d{2}|a09eq\d{2})(\..+)?$/ {
+
+  # montamos carpetas compartidas
+  include nfscliente
+
+  # configuracion base para todas las aulas
   class { 'site::base':
     rol => 'equipo',
   }
@@ -77,7 +82,12 @@ node /^(a08eq\d{2}|a09eq\d{2})(\..+)?$/ {
 # Fallback para cualquier nodo no clasificado.
 # Si no coincide ningun bloque anterior, aplica configuracion base de equipo.
 node default {
+  # montamos carpetas compartidas
+  include nfscliente
+
   class { 'site::base':
     rol => 'equipo',
   }
+
+
 }

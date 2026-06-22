@@ -1,21 +1,33 @@
 ##
-# Instala Packet Tracer desde un paquete .deb descargado.
-# Ajustar la URL al repositorio local antes de usarlo en produccion.
-class packettracer_package {
-  $deb_path = '/tmp/packettracer_8.2.1_amd64.deb'
-  # TODO Actualizar esta URL a la ubicación correcta en tu servidor local
-  $deb_url  = 'http://tu-servidor-local/packettracer_8.2.1_amd64.deb'
+# Instala Packet Tracer desde un paquete .deb copiado por bolt a /tmp
+# El archivo debe ser copiado previamente usando bolt
+class app::packettracer {
+  $deb_path = '/opt/compartida/CiscoPacketTracer_900_Ubuntu_64bit.deb'
 
-  file { $deb_path:
-    ensure => present,
-    source => $deb_url,
-    mode   => '0644',
+  # Instalar gdebi para manejar dependencias automaticamente
+  package { 'gdebi-core':
+    ensure => installed,
   }
 
-  package { 'packettracer':
-    ensure   => installed,
-    provider => 'dpkg',
-    source   => $deb_path,
-    require  => File[$deb_path],
+  # Aviso si el .deb no existe en /tmp
+  exec { 'aviso_packettracer_no_disponible':
+    command   => "/bin/echo 'ADVERTENCIA: ${deb_path} no encontrado'",
+    onlyif    => "/bin/test ! -f ${deb_path}",
+    logoutput => true,
+  }
+
+  # Instalar el paquete con gdebi (solo si el archivo existe)
+  exec { 'instalar_packettracer_gdebi':
+    command => "/usr/bin/gdebi --non-interactive ${deb_path}",
+    unless  => "/bin/test ! -f ${deb_path} || /usr/bin/dpkg -l | /bin/grep -q packettracer",
+    require => Package['gdebi-core'],
+  }
+
+  # Aviso de instalacion completada
+  exec { 'aviso_packettracer_instalado':
+    command   => "/bin/echo 'PacketTracer instalado correctamente. Ejecutable: /usr/local/bin/packettracer'",
+    onlyif    => "/usr/bin/dpkg -l | /bin/grep -q packettracer",
+    logoutput => true,
+    require   => Exec['instalar_packettracer_gdebi'],
   }
 }
