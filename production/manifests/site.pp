@@ -25,21 +25,25 @@ class site::base( String $rol = 'equipo',) {
   include perfil_aula::motd_castelao_color
 }
 
-
-
 # es el servidor de las aulas 9,8,6
  node 'a09profe253' {
-  class { 'site::base':
-    rol => 'equipo',
-  }
 
   # habilitamos el servidor de nfs
   # solo en el servidor
   include nfsserver
+
+  class { 'site::base':
+    rol => 'equipo',
+  }
 }
 
 # es el servidor de las aulas 7
  node 'a07profe253' {
+
+  # habilitamos el servidor de nfs
+  # solo en el servidor
+  include nfsserver
+
   class { 'site::base':
     rol => 'equipo',
   }
@@ -47,11 +51,13 @@ class site::base( String $rol = 'equipo',) {
 
 # pruebas en aula 09.
 node 'a09eq01' {
+
+  # montamos carpetas compartidas
+  include nfscliente
+
   class { 'site::base':
     rol => 'equipo',
   }
-
-  
 }
 
 # Nodo para aula 07
@@ -64,6 +70,15 @@ node /^(a07eq\d{2})(\..+)?$/ {
   include usuarios_aula6_7
 }
 
+# Nodo para aula 06
+node /^(a06eq\d{2})(\..+)?$/ {
+  class { 'site::base':
+    rol => 'equipo',
+  }
+  
+  # añadimos usuarios segun el año
+  include usuarios_aula6_7
+}
 
 # Nodo para aula 08 y 09
 node /^(a08eq\d{2}|a09eq\d{2})(\..+)?$/ {
