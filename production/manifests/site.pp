@@ -77,7 +77,7 @@ node /^(a06eq\d{2})(\..+)?$/ {
   }
   
   # añadimos usuarios segun el año
-  include usuarios_aula6_7
+  # include usuarios_aula6_7
 }
 
 # Nodo para aula 08 y 09
@@ -91,7 +91,7 @@ node /^(a08eq\d{2}|a09eq\d{2})(\..+)?$/ {
     rol => 'equipo',
   }
   
-  include usuarios_aula8_9
+  # include usuarios_aula8_9
 }
 
 # Fallback para cualquier nodo no clasificado.
