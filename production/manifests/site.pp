@@ -67,7 +67,7 @@ node /^(a07eq\d{2})(\..+)?$/ {
   }
   
   # añadimos usuarios segun el año
-  include usuarios_aula6_7
+  # include usuarios_aula6_7
 }
 
 # Nodo para aula 06

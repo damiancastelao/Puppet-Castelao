@@ -23,6 +23,7 @@ class app::paquetes_apt {
 
   package { $paquetes_fp:
     ensure => installed,
+    provider => 'apt',
   }
 
   # Configurar el archivo sshd_config
